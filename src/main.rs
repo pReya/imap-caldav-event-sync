@@ -41,7 +41,7 @@ fn main() -> ExitCode {
     }
 
     if once {
-        return match sync::process_pending(&config) {
+        return match sync::check(&config).and_then(|()| sync::process_pending(&config)) {
             Ok(()) => ExitCode::SUCCESS,
             Err(err) => {
                 error!("{err:#}");

@@ -13,8 +13,20 @@ use crate::{
     mime,
 };
 
+/// Checks that the configured calendar can be reached.
+///
+/// The calendar is otherwise only looked up when an invitation arrives, so
+/// a wrong setting would go unnoticed until then.
+pub fn check(config: &Config) -> Result<()> {
+    let calendar = Calendar::connect(config)?;
+    info!("writing to calendar {:?}", calendar.id());
+    Ok(())
+}
+
 /// Watches the mailbox until a connection fails.
 pub fn run(config: &Config) -> Result<()> {
+    check(config)?;
+
     // Watching starts before the first pass, so mail arriving during the
     // pass is announced after it instead of being missed.
     let watch = Watch::open(config)?;

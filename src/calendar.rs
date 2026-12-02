@@ -91,13 +91,16 @@ impl Calendar {
                 known.join(", ")
             );
         };
-        debug!("writing to calendar {id}");
-
         Ok(Self {
             client,
             id,
             uid_search: true,
         })
+    }
+
+    /// The id of the calendar written to.
+    pub fn id(&self) -> &str {
+        &self.id
     }
 
     /// The stored calendar object holding the event `uid`, if any.

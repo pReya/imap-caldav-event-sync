@@ -76,6 +76,8 @@ All settings are environment variables.
 
 ## Behaviour worth knowing
 
+- At startup the service checks that it can reach the configured calendar,
+  so a wrong setting shows up immediately and not with the first invitation.
 - New mail is noticed through IMAP IDLE, usually within a few seconds.
 - If the calendar is unreachable, the mail is left unmarked and tried again;
   the service waits between attempts, up to five minutes.

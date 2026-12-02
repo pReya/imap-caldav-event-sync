@@ -1,0 +1,24 @@
+# Local test servers: an IMAP server and a CalDAV server to run the service
+# against. Not for production. See dev/e2e.py.
+name: imap-caldav-event-sync-dev
+
+services:
+  # Accepts any user name with the password "password".
+  dovecot:
+    image: dovecot/dovecot:latest
+    environment:
+      USER_PASSWORD: "{PLAIN}password"
+    ports:
+      - "127.0.0.1:31143:31143"
+    volumes:
+      - ./dovecot/local.conf:/etc/dovecot/conf.d/zz-local.conf:ro
+
+  radicale:
+    image: tomsquest/docker-radicale:latest
+    ports:
+      - "127.0.0.1:35232:5232"
+    volumes:
+      - ./radicale/config:/config/config:ro
+      - ./radicale/users:/config/users:ro
+    tmpfs:
+      - /data

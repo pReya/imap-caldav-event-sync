@@ -1,0 +1,5 @@
+services:
+  imap-caldav-event-sync:
+    build: .
+    restart: unless-stopped
+    env_file: .env
